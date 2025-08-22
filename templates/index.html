@@ -1,0 +1,386 @@
+{% extends "base.html" %}
+
+{% block title %}ATS Resume Analyzer - Optimize Your Resume with AI{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="background-animation">
+        <div class="cube"></div>
+        <div class="cube"></div>
+        <div class="cube"></div>
+        <div class="cube"></div>
+        <div class="cube"></div>
+    </div>
+    <div class="container h-100">
+        <div class="row h-100 align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="hero-title">Analyze Your Resume with <span class="gradient-text">AI-Powered Precision</span></h1>
+                    <p class="hero-subtitle">Optimize your resume for ATS and land your dream job with our advanced analysis tools</p>
+                    <div class="hero-buttons">
+                        <a href="#analyzer" class="btn btn-gradient btn-lg">Analyze Now</a>
+                        <a href="{{ url_for('features') }}" class="btn btn-outline-light btn-lg ms-3">Learn More</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">98%</span>
+                            <span class="stat-text">Accuracy</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">50K+</span>
+                            <span class="stat-text">Resumes</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">4.9</span>
+                            <span class="stat-text">Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="hero-image">
+                    <img src="{{ url_for('static', filename='./img.png') }}" alt="Resume Analyzer" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-wave">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+            <path class="wave-fill" fill-opacity="1" d="M0,224L60,213.3C120,203,240,181,360,192C480,203,600,245,720,250.7C840,256,960,224,1080,202.7C1200,181,1320,171,1380,165.3L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+        </svg>
+    </div>
+</section>
+
+<!-- Analyzer Section -->
+<section id="analyzer" class="analyzer-section section-padding">
+    <div class="container">
+        <div class="section-title text-center"></div>
+            <h2>Resume <span class="gradient-text">Analyzer</span></h2>
+            <p>Upload your resume to get instant AI-powered analysis and recommendations</p>
+        </div>
+        
+        <div class="card shadow analyzer-card">
+            <div class="card-body p-4">
+                <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data" id="analyzeForm">
+                    <div class="mb-4">
+                        <label for="resume" class="form-label fw-bold">
+                            <i class="fas fa-file-upload me-2"></i>Upload Your Resume
+                        </label>
+                        <div class="file-upload-area" id="dragArea">
+                            <input type="file" class="form-control" id="resume" name="resume" accept=".pdf,.docx,.txt" required hidden>
+                            <div class="file-upload-content text-center">
+                                <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i>
+                                <h5>Drag & Drop Your Resume or Click to Upload</h5>
+                                <p class="text-muted mb-0">Supports PDF, DOCX, or TXT (Max 16MB)</p>
+                            </div>
+                            <div class="file-info d-none" id="fileInfo">
+                                <div class="file-preview">
+                                    <i class="fas fa-file-alt fa-3x"></i>
+                                </div>
+                                <div class="file-details">
+                                    <h6 id="fileName">filename.pdf</h6>
+                                    <p id="fileSize" class="text-muted mb-0">0 KB</p>
+                                    <button type="button" class="btn btn-sm btn-danger mt-2" id="removeFile">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="job_description" class="form-label fw-bold">
+                            <i class="fas fa-briefcase me-2"></i>Job Description
+                        </label>
+                        <textarea class="form-control" id="job_description" name="job_description" rows="4" placeholder="Paste the job description here to match your resume against specific requirements..."></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="keywords" class="form-label fw-bold">
+                            <i class="fas fa-key me-2"></i>Additional Keywords (comma separated)
+                        </label>
+                        <input type="text" class="form-control" id="keywords" name="keywords" 
+                               value="Python, Java, SQL, Machine Learning, Data Analysis, Teamwork, Communication" 
+                               placeholder="Enter keywords separated by commas...">
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-gradient btn-lg" id="analyzeBtn">
+                            <i class="fas fa-bolt me-2"></i>Analyze Resume
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section section-padding">
+    <div class="container">
+        <div class="section-title text-center">
+            <h2>Key <span class="gradient-text">Features</span></h2>
+            <p>Powerful features to help you optimize your resume</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4>ATS Compatibility</h4>
+                    <p>Ensure your resume passes through Applicant Tracking Systems.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h4>Keyword Optimization</h4>
+                    <p>Identify and add the right keywords for your industry and role.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4>Real-Time Feedback</h4>
+                    <p>Get instant suggestions to improve your resume's effectiveness.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Job Matching</h4>
+                    <p>See how well your resume matches specific job descriptions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works-section section-padding">
+    <div class="container">
+        <div class="section-title text-center">
+            <h2>How It <span class="gradient-text">Works</span></h2>
+            <p>Simple 4-step process to optimize your resume</p>
+        </div>
+        
+        <div class="how-it-works-container">
+            <div class="timeline-progress">
+                <div class="progress-track"></div>
+                <div class="progress-fill"></div>
+            </div>
+            
+            <div class="step-cards">
+                <div class="step-card" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <h4>Upload Your Resume</h4>
+                        <p>Simply drag and drop your resume in PDF, DOCX, or TXT format.</p>
+                    </div>
+                </div>
+                
+                <div class="step-card" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4>AI Analyzes Your Resume</h4>
+                        <p>Our advanced AI scans and evaluates your resume against ATS criteria.</p>
+                    </div>
+                </div>
+                
+                <div class="step-card" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h4>Get Detailed Insights</h4>
+                        <p>Receive a comprehensive report with scores and improvement suggestions.</p>
+                    </div>
+                </div>
+                
+                <div class="step-card" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-icon">
+                            <i class="fas fa-file-download"></i>
+                        </div>
+                        <h4>Download Analysis</h4>
+                        <p>Export your analysis report and apply the recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section section-padding">
+    <div class="container">
+        <div class="section-title text-center">
+            <h2>User <span class="gradient-text">Testimonials</span></h2>
+            <p>What our users say about our platform</p>
+        </div>
+        
+        <div class="testimonial-carousel">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"After using ATS Analyzer, I finally started getting interview calls. The keyword optimization feature was a game-changer!"</p>
+                        <div class="testimonial-user">
+                            <div class="testimonial-avatar">
+                                <img src="{{ url_for('static', filename='img/avatar-1.jpg') }}" alt="User">
+                            </div>
+                            <div class="testimonial-info">
+                                <h5>Himanshu kumar</h5>
+                                <span>Software Engineer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The detailed feedback helped me transform my resume. Landed my dream job at a Fortune 500 company within weeks!"</p>
+                        <div class="testimonial-user">
+                            <div class="testimonial-avatar">
+                                <img src="{{ url_for('static', filename='img/avatar-2.jpg') }}" alt="User">
+                            </div>
+                            <div class="testimonial-info">
+                                <h5>Priya kumari</h5>
+                                <span>Full stack Developer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="testimonial-text">"As a career coach, I recommend ATS Analyzer to all my clients. It's the most accurate ATS simulator I've found."</p>
+                        <div class="testimonial-user">
+                            <div class="testimonial-avatar">
+                                <img src="{{ url_for('static', filename='img/avatar-3.jpg') }}" alt="User">
+                            </div>
+                            <div class="testimonial-info">
+                                <h5>Ankit Raj</h5>
+                                <span>Frontend</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2>Ready to Supercharge Your Job Search?</h2>
+                <p>Try our AI-powered resume analyzer today and increase your chances of landing interviews.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="#analyzer" class="btn btn-gradient btn-lg">Get Started Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Year for copyright
+    document.getElementById('current-year').innerText = new Date().getFullYear();
+    
+    // Drag and drop functionality
+    const dragArea = document.getElementById('dragArea');
+    const fileInput = document.getElementById('resume');
+    const fileInfo = document.getElementById('fileInfo');
+    const fileName = document.getElementById('fileName');
+    const fileSize = document.getElementById('fileSize');
+    const removeFileBtn = document.getElementById('removeFile');
+    const uploadContent = document.querySelector('.file-upload-content');
+    
+    dragArea.addEventListener('click', () => {
+        fileInput.click();
+    });
+    
+    dragArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dragArea.classList.add('drag-over');
+    });
+    
+    ['dragleave', 'dragend'].forEach(type => {
+        dragArea.addEventListener(type, () => {
+            dragArea.classList.remove('drag-over');
+        });
+    });
+    
+    dragArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dragArea.classList.remove('drag-over');
+        
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            updateFileInfo();
+        }
+    });
+    
+    fileInput.addEventListener('change', updateFileInfo);
+    
+    removeFileBtn.addEventListener('click', () => {
+        fileInput.value = '';
+        uploadContent.classList.remove('d-none');
+        fileInfo.classList.add('d-none');
+    });
+    
+    function updateFileInfo() {
+        if (fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            fileName.textContent = file.name;
+            fileSize.textContent = formatFileSize(file.size);
+            uploadContent.classList.add('d-none');
+            fileInfo.classList.remove('d-none');
+        }
+    }
+    
+    function formatFileSize(bytes) {
+        if (bytes < 1024) return bytes + ' bytes';
+        if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,272 @@
+{% extends "base.html" %}
+
+{% block title %}Results - ATS Resume Analyzer{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/results.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- Score Card -->
+            <div class="results-card animate-section">
+                <div class="results-card-header bg-primary text-white">
+                    <h4><i class="fas fa-chart-bar"></i>ATS Analysis Results</h4>
+                    <div>
+                        <a href="{{ url_for('export', format='pdf') }}" class="export-button pdf">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </a>
+                        <a href="{{ url_for('export', format='txt') }}" class="export-button txt">
+                            <i class="fas fa-file-alt"></i> TXT
+                        </a>
+                    </div>
+                </div>
+                <div class="results-card-body">
+                    <div class="row align-items-center mb-4">
+                        <div class="col-md-6 text-center">
+                            <div class="score-container">
+                                <svg class="score-svg" viewBox="0 0 100 100">
+                                    <defs>
+                                        <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#4361ee" />
+                                            <stop offset="100%" stop-color="#4cc9f0" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle class="score-circle-bg" cx="50" cy="50" r="45" />
+                                    <circle class="score-circle-progress" cx="50" cy="50" r="45" />
+                                </svg>
+                                <div class="score-text">
+                                    <div class="score-value" id="score-value" data-score="{{ results.score }}">{{ results.score }}</div>
+                                    <div class="score-label">ATS SCORE</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="score-breakdown-card">
+                                <div class="score-breakdown-header">
+                                    <h5><i class="fas fa-chart-pie"></i> Score Breakdown</h5>
+                                    <div class="score-breakdown-legend">
+                                        <span class="legend-item"><span class="legend-color high"></span> Good</span>
+                                        <span class="legend-item"><span class="legend-color medium"></span> Average</span>
+                                        <span class="legend-item"><span class="legend-color low"></span> Needs Work</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="progress-container" 
+                                     data-score="{{ 'high' if results.keyword_score / 40 >= 0.7 else ('medium' if results.keyword_score / 40 >= 0.4 else 'low') }}">
+                                    <h6><span class="progress-label">Keywords</span> <span class="progress-value">{{ results.keyword_score }}/40</span></h6>
+                                    <div class="progress-ring">
+                                        <div class="progress-fill {{ 'high-score' if results.keyword_score / 40 >= 0.7 else ('medium-score' if results.keyword_score / 40 >= 0.4 else 'low-score') }}" 
+                                             data-width="{{ (results.keyword_score / 40) * 100 }}"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="progress-container"
+                                     data-score="{{ 'high' if results.contact_score / 10 >= 0.7 else ('medium' if results.contact_score / 10 >= 0.4 else 'low') }}">
+                                    <h6><span class="progress-label">Contact Info</span> <span class="progress-value">{{ results.contact_score }}/10</span></h6>
+                                    <div class="progress-ring">
+                                        <div class="progress-fill {{ 'high-score' if results.contact_score / 10 >= 0.7 else ('medium-score' if results.contact_score / 10 >= 0.4 else 'low-score') }}"
+                                             data-width="{{ (results.contact_score / 10) * 100 }}"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="progress-container"
+                                     data-score="{{ 'high' if results.section_score / 30 >= 0.7 else ('medium' if results.section_score / 30 >= 0.4 else 'low') }}">
+                                    <h6><span class="progress-label">Sections</span> <span class="progress-value">{{ results.section_score }}/30</span></h6>
+                                    <div class="progress-ring">
+                                        <div class="progress-fill {{ 'high-score' if results.section_score / 30 >= 0.7 else ('medium-score' if results.section_score / 30 >= 0.4 else 'low-score') }}"
+                                             data-width="{{ (results.section_score / 30) * 100 }}"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="progress-container"
+                                     data-score="{{ 'high' if results.length_score / 10 >= 0.7 else ('medium' if results.length_score / 10 >= 0.4 else 'low') }}">
+                                    <h6><span class="progress-label">Length</span> <span class="progress-value">{{ results.length_score }}/10</span></h6>
+                                    <div class="progress-ring">
+                                        <div class="progress-fill {{ 'high-score' if results.length_score / 10 >= 0.7 else ('medium-score' if results.length_score / 10 >= 0.4 else 'low-score') }}"
+                                             data-width="{{ (results.length_score / 10) * 100 }}"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="progress-container"
+                                     data-score="{{ 'high' if results.nlp_score / 10 >= 0.7 else ('medium' if results.nlp_score / 10 >= 0.4 else 'low') }}">
+                                    <h6><span class="progress-label">Details</span> <span class="progress-value">{{ results.nlp_score }}/10</span></h6>
+                                    <div class="progress-ring">
+                                        <div class="progress-fill {{ 'high-score' if results.nlp_score / 10 >= 0.7 else ('medium-score' if results.nlp_score / 10 >= 0.4 else 'low-score') }}"
+                                             data-width="{{ (results.nlp_score / 10) * 100 }}"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-box 
+                                {{ 'bg-success text-white' if results.score >= 75 else 
+                                   ('bg-warning text-dark' if results.score >= 50 else 'bg-danger text-white') }}">
+                                <i class="{{ 'fas fa-check-circle' if results.score >= 75 else 
+                                            ('fas fa-exclamation-triangle' if results.score >= 50 else 'fas fa-times-circle') }}"></i>
+                                <p>{{ results.summary }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recommendations Card -->
+            <div class="results-card animate-section recommendation-section">
+                <div class="results-card-header bg-info text-white">
+                    <h4><i class="fas fa-lightbulb"></i>Recommendations</h4>
+                </div>
+                <div class="results-card-body">
+                    {% for recommendation in results.recommendations %}
+                    <div class="recommendation-item d-flex align-items-center">
+                        <div class="recommendation-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="recommendation-content">
+                            {{ recommendation }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Keywords Card -->
+            <div class="results-card animate-section keyword-section">
+                <div class="results-card-header bg-success text-white">
+                    <h4><i class="fas fa-tags"></i>Matched Keywords</h4>
+                </div>
+                <div class="results-card-body">
+                    <p class="mb-3">These keywords were found in your resume:</p>
+                    <div class="keyword-cloud">
+                        {% for keyword, count in results.found_keywords.items() %}
+                        <div class="keyword-tag">
+                            {{ keyword }} <span class="keyword-count">{{ count }}</span>
+                        </div>
+                        {% else %}
+                        <p class="text-muted">No keywords matched.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sections Card -->
+            <div class="results-card animate-section sections-section">
+                <div class="results-card-header bg-warning text-dark">
+                    <h4><i class="fas fa-list"></i>Resume Sections</h4>
+                </div>
+                <div class="results-card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <h5 class="mb-3">Found Sections:</h5>
+                            <div>
+                                {% for section in results.found_sections %}
+                                <div class="section-badge">
+                                    <i class="fas fa-check-circle"></i> {{ section|capitalize }}
+                                </div>
+                                {% else %}
+                                <p class="text-muted">No standard sections detected.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6 stats-section">
+                            <h5 class="mb-3">Resume Statistics:</h5>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">{{ results.word_count }}</div>
+                                    <p class="stat-label">Word Count</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <div class="stat-value">{{ (results.keyword_score / 40 * 100)|round|int }}%</div>
+                                    <p class="stat-label">Keyword Match Rate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Company Recommendations Card -->
+            {% if results.company_recommendations %}
+            <div class="results-card animate-section company-section">
+                <div class="results-card-header bg-dark text-white">
+                    <h4><i class="fas fa-building"></i>Recommended Companies</h4>
+                </div>
+                <div class="results-card-body">
+                    <p class="mb-4">Based on your resume profile and ATS score, we've identified these potential companies that might be a good fit:</p>
+                    
+                    <div class="accordion" id="companyAccordion">
+                        {% for category_id, category in results.company_recommendations.items() %}
+                        <div class="accordion-item mb-3">
+                            <h2 class="accordion-header" id="heading{{ loop.index }}">
+                                <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button" 
+                                        data-bs-toggle="collapse" data-bs-target="#collapse{{ loop.index }}" 
+                                        aria-expanded="{{ loop.first }}" aria-controls="collapse{{ loop.index }}">
+                                    <strong>{{ category.name }}</strong> 
+                                    <span class="badge bg-primary ms-2">{{ category.companies|length }} companies</span>
+                                </button>
+                            </h2>
+                            <div id="collapse{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" 
+                                 aria-labelledby="heading{{ loop.index }}" data-bs-parent="#companyAccordion">
+                                <div class="accordion-body">
+                                    <p class="text-muted mb-3">{{ category.description }}</p>
+                                    <div class="row">
+                                        {% for company in category.companies %}
+                                        <div class="col-md-4 col-sm-6">
+                                            <div class="company-badge">
+                                                <i class="fas fa-building"></i> {{ company }}
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    {% if results.score >= 90 %}
+                    <div class="summary-box bg-success text-white mt-4">
+                        <i class="fas fa-trophy"></i>
+                        <p><strong>Congratulations!</strong> Your resume is in the top tier. With a score of {{ results.score }}/100, 
+                        you're well-positioned to apply to the most competitive companies!</p>
+                    </div>
+                    {% elif results.score >= 80 %}
+                    <div class="summary-box bg-info text-white mt-4">
+                        <i class="fas fa-star"></i>
+                        <p><strong>Impressive!</strong> With a score of {{ results.score }}/100, your resume is very strong and 
+                        competitive for most companies.</p>
+                    </div>
+                    {% else %}
+                    <div class="summary-box bg-warning text-dark mt-4">
+                        <i class="fas fa-info-circle"></i>
+                        <p><strong>Note:</strong> Consider implementing the recommendations above to make your resume more competitive 
+                        for top companies.</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-center mt-4 mb-4">
+                <a href="{{ url_for('index') }}" class="btn btn-gradient btn-lg">
+                    <i class="fas fa-redo me-2"></i>Analyze Another Resume
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/results.js') }}"></script>
+{% endblock %}
